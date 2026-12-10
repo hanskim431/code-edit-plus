@@ -40,3 +40,8 @@ VS 확장 개발 워크로드 없이 NuGet(Microsoft.VSSDK.BuildTools)으로 빌
 ```
 
 결과물: `src\CodeEditPlus\bin\Release\CodeEditPlus.vsix`
+
+## 라이선스
+
+MIT. [LICENSE](LICENSE) 참고.
+
