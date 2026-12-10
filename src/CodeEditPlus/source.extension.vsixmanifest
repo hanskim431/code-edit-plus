@@ -3,7 +3,7 @@
   <Metadata>
     <Identity Id="MouseSelectPlus.4b7e9a21-c3d5-4f60-8e1a-9d2b5c7f3e08" Version="0.5.1" Language="en-US" Publisher="kimhans" />
     <DisplayName>Code Edit Plus</DisplayName>
-    <Description xml:space="preserve">VS Code style editing helpers: middle-button box selection, bracket block selection and highlight, line copy (Shift+Alt+Up/Down), and moving all box-selection carets with arrow keys. (formerly Mouse Select Plus)</Description>
+    <Description xml:space="preserve">VS Code style editing helpers: middle-button box selection, bracket block selection and highlight, line copy (Shift+Alt+Up/Down), and moving all box-selection carets with arrow keys.</Description>
   </Metadata>
   <Installation>
     <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[16.0, 17.0)" />

@@ -1,6 +1,6 @@
 ﻿# Code Edit Plus (VS2019)
 
-VS Code처럼 마우스·키보드로 편집하게 해 주는 Visual Studio 2019 확장입니다. (이전 이름: Mouse Select Plus)
+VS Code처럼 마우스·키보드로 편집하게 해 주는 Visual Studio 2019 확장입니다.
 
 | 동작 | 결과 |
 |---|---|
@@ -20,7 +20,7 @@ Shift+Alt+↑↓는 VS에서 원래 키보드 박스 선택(`Edit.LineUpExtendCo
 
 ## 설치
 
-`CodeEditPlus.vsix`를 더블클릭하고 VS를 재시작합니다. 이전 이름(Mouse Select Plus)으로 설치돼 있어도 같은 확장으로 인식되어 덮어 설치됩니다.
+`CodeEditPlus.vsix`를 더블클릭하고 VS를 재시작합니다.
 제거: **확장 → 확장 관리 → 설치됨 → Code Edit Plus → 제거**.
 
 ## 버전 기록
@@ -28,7 +28,7 @@ Shift+Alt+↑↓는 VS에서 원래 키보드 박스 선택(`Edit.LineUpExtendCo
 | 버전 | 변경 내용 |
 |---|---|
 | 0.5.1 | 오류 방어: 타이머·WPF 이벤트·마우스 처리·줄 복사에서 예외가 나도 VS가 종료되지 않고 그 동작만 건너뜀 |
-| 0.5.0 | 이름을 Mouse Select Plus → Code Edit Plus로 변경 (키보드 기능도 늘어서) · 게시자 kimhans. 확장 ID는 그대로라 기존 설치 위에 업데이트됨 |
+| 0.5.0 | 이름을 Code Edit Plus로 변경 (키보드 기능도 늘어서) · 게시자 kimhans |
 | 0.4.0 | 박스 선택에서 방향키 등을 누르면 줄마다 다중 커서로 풀어 함께 이동 (Code Outline 1.0.6~1.0.13에 잘못 들어가 있던 기능을 이쪽으로 옮김) |
 
 ## 빌드
