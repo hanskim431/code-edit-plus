@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
-    <Identity Id="MouseSelectPlus.4b7e9a21-c3d5-4f60-8e1a-9d2b5c7f3e08" Version="0.5.1" Language="en-US" Publisher="kimhans" />
+    <Identity Id="CodeEditPlus.4b7e9a21-c3d5-4f60-8e1a-9d2b5c7f3e08" Version="0.6.0" Language="en-US" Publisher="kimhans" />
     <DisplayName>Code Edit Plus</DisplayName>
-    <Description xml:space="preserve">VS Code style editing helpers: middle-button box selection, bracket block selection and highlight, line copy (Shift+Alt+Up/Down), and moving all box-selection carets with arrow keys.</Description>
+    <Description xml:space="preserve">VS Code style editing helpers: middle-button drag for box selection, arrow keys move every caret of a box selection, double-click next to a bracket to select the block inside, highlight of the brackets around the caret, and Shift+Alt+Up/Down to copy lines.</Description>
+    <MoreInfo>https://github.com/hanskim431/code-edit-plus</MoreInfo>
+    <License>LICENSE.txt</License>
+    <ReleaseNotes>https://github.com/hanskim431/code-edit-plus/releases</ReleaseNotes>
+    <Icon>Resources\Icon.png</Icon>
+    <PreviewImage>Resources\Preview.png</PreviewImage>
+    <Tags>box selection;column selection;multi-caret;brackets;duplicate line;copy line;mouse;editor</Tags>
   </Metadata>
   <Installation>
     <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[16.0, 17.0)" />

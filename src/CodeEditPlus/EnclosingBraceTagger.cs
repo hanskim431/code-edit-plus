@@ -13,7 +13,7 @@ namespace CodeEditPlus
 {
     internal static class EnclosingBraceFormat
     {
-        public const string Name = "MouseSelectPlus/EnclosingBrace";
+        public const string Name = "CodeEditPlus/EnclosingBrace";
     }
 
     /// <summary>Color of the highlight. Editable in Tools > Options > Environment > Fonts and Colors.</summary>
