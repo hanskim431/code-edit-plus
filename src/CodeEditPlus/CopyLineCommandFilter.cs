@@ -66,7 +66,9 @@ namespace CodeEditPlus
             Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
             if (pguidCmdGroup == Std2K && (nCmdID == CopyUp || nCmdID == CopyDown))
             {
-                if (TryCopyLines(down: nCmdID == CopyDown))
+                bool done = false;
+                Guard.Run(() => done = TryCopyLines(down: nCmdID == CopyDown), "CopyLines");
+                if (done)
                     return VSConstants.S_OK;
             }
             return Next?.Exec(ref pguidCmdGroup, nCmdID, nCmdexecopt, pvaIn, pvaOut) ?? (int)Constants.OLECMDERR_E_NOTSUPPORTED;

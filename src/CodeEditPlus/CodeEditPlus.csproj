@@ -49,6 +49,7 @@
     <Compile Include="EnclosingBraceTagger.cs" />
     <Compile Include="CopyLineCommandFilter.cs" />
     <Compile Include="BoxCaretFilter.cs" />
+    <Compile Include="Guard.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="source.extension.vsixmanifest">

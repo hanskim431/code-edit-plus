@@ -75,7 +75,7 @@ namespace CodeEditPlus
 
             // Wait a moment after the caret stops, so typing and holding arrow keys stay cheap.
             _timer = new DispatcherTimer(DispatcherPriority.ApplicationIdle) { Interval = TimeSpan.FromMilliseconds(120) };
-            _timer.Tick += (s, e) => { _timer.Stop(); Update(); };
+            _timer.Tick += (s, e) => { _timer.Stop(); Guard.Run(Update, "BraceHighlight"); };
 
             _view.Caret.PositionChanged += OnCaretMoved;
             _view.TextBuffer.Changed += OnBufferChanged;
@@ -99,9 +99,9 @@ namespace CodeEditPlus
             }
         }
 
-        private void OnCaretMoved(object sender, CaretPositionChangedEventArgs e) => Schedule();
+        private void OnCaretMoved(object sender, CaretPositionChangedEventArgs e) => Guard.Run(Schedule, "CaretMoved");
 
-        private void OnBufferChanged(object sender, TextContentChangedEventArgs e) => Schedule();
+        private void OnBufferChanged(object sender, TextContentChangedEventArgs e) => Guard.Run(Schedule, "BufferChanged");
 
         private void Schedule()
         {

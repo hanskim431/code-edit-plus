@@ -35,7 +35,9 @@ namespace CodeEditPlus
 
         // ---------------------------------------------------------------- box selection
 
-        public override void PreprocessMouseDown(MouseButtonEventArgs e)
+        public override void PreprocessMouseDown(MouseButtonEventArgs e) => Guard.Run(() => MouseDownCore(e), "MouseDown");
+
+        private void MouseDownCore(MouseButtonEventArgs e)
         {
             if (e.ChangedButton != MouseButton.Middle || _view.IsClosed)
                 return;
@@ -59,7 +61,9 @@ namespace CodeEditPlus
             e.Handled = true;
         }
 
-        public override void PreprocessMouseMove(MouseEventArgs e)
+        public override void PreprocessMouseMove(MouseEventArgs e) => Guard.Run(() => MouseMoveCore(e), "MouseMove");
+
+        private void MouseMoveCore(MouseEventArgs e)
         {
             if (!_boxDragging)
                 return;
@@ -68,7 +72,9 @@ namespace CodeEditPlus
             e.Handled = true;
         }
 
-        public override void PreprocessMouseUp(MouseButtonEventArgs e)
+        public override void PreprocessMouseUp(MouseButtonEventArgs e) => Guard.Run(() => MouseUpCore(e), "MouseUp");
+
+        private void MouseUpCore(MouseButtonEventArgs e)
         {
             if (!_boxDragging || e.ChangedButton != MouseButton.Middle)
                 return;
@@ -111,12 +117,12 @@ namespace CodeEditPlus
                 _view.Selection.Mode = TextSelectionMode.Stream;
         }
 
-        private void OnLostMouseCapture(object sender, MouseEventArgs e) => EndBox();
+        private void OnLostMouseCapture(object sender, MouseEventArgs e) => Guard.Run(EndBox, "LostMouseCapture");
 
         private DispatcherTimer CreateEdgeScrollTimer()
         {
             var timer = new DispatcherTimer(DispatcherPriority.Input) { Interval = TimeSpan.FromMilliseconds(40) };
-            timer.Tick += (s, e) => EdgeScroll();
+            timer.Tick += (s, e) => Guard.Run(EdgeScroll, "EdgeScroll");
             return timer;
         }
 
@@ -174,7 +180,9 @@ namespace CodeEditPlus
 
         // ---------------------------------------------------------------- bracket block
 
-        public override void PreprocessMouseLeftButtonDown(MouseButtonEventArgs e)
+        public override void PreprocessMouseLeftButtonDown(MouseButtonEventArgs e) => Guard.Run(() => LeftButtonDownCore(e), "DoubleClick");
+
+        private void LeftButtonDownCore(MouseButtonEventArgs e)
         {
             if (e.ClickCount != 2 || _view.IsClosed || Keyboard.Modifiers != ModifierKeys.None)
                 return;
@@ -237,7 +245,7 @@ namespace CodeEditPlus
 
         private void OnViewClosed(object sender, EventArgs e)
         {
-            EndBox();
+            Guard.Run(EndBox, "ViewClosed");
             _view.VisualElement.LostMouseCapture -= OnLostMouseCapture;
             _view.Closed -= OnViewClosed;
             (_classifier as IDisposable)?.Dispose();
